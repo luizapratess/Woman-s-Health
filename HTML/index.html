@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woman's Health</title>
+    <style>
+        /* Reset e estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: rebeccapurple;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .center {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 28px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .menu a:hover {
+            opacity: 0.8;
+        }
+
+        /* Home Section */
+        .home-container {
+            background: linear-gradient(rgba(102, 51, 153, 0.7), rgba(102, 51, 153, 0.7)),
+                url('Imagens/Hospital_Santa_Virginia_HSV_Centro_Cardiologia_3.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 70px;
+        }
+
+        .centert {
+            text-align: center;
+            color: white;
+        }
+
+        .centert h3 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: rebeccapurple;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rebeccapurple;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .title span {
+            color: rebeccapurple;
+        }
+
+        .row {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .conteiner-img {
+            flex: 1;
+        }
+
+        .conteiner-img img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        .content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: rebeccapurple;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Exames Section */
+        .exames {
+            background: #f5f5f5;
+            padding: 80px 20px;
+        }
+
+        .box-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 51, 153, 0.3);
+        }
+
+        .box img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .box h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: rebeccapurple;
+        }
+
+        .box .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: rebeccapurple;
+            color: white;
+            font-size: 14px;
+        }
+
+        .box .btn:hover {
+            background: #5a3a7a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .center {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .centert h3 {
+                font-size: 24px;
+            }
+
+            .row {
+                flex-direction: column;
+            }
+
+            .box-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Estilos adicionais para login/cadastro */
+        /* Estilos adicionais para login/cadastro */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .auth-content h2 {
+            color: rebeccapurple;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: rebeccapurple;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            background: rebeccapurple;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-auth:hover {
+            background: #5a3a7a;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+        }
+
+        .auth-toggle a {
+            color: rebeccapurple;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .user-greeting {
+            color: white;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <section>
+            <div class="center">
+                <div class="logo">
+                    <h1>Woman's Health</h1>
+                </div>
+                <div class="menu">
+                    <a href="#Home">Home</a>
+                    <a href="#about">Sobre</a>
+                    <a href="#Exames">Exames</a>
+                    <a href="#Contatos">Contatos</a>
+
+                    <!-- Área de Login/Usuário -->
+                    <span id="user-area">
+                        <a href="#" onclick="showLogin()" id="btn-login">Login</a>
+                    </span>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <!-- Modal de Login/Cadastro -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-content">
+            <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+
+            <!-- Formulário de Login -->
+            <div id="login-form">
+                <h2>Login</h2>
+                <div id="login-alert"></div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-auth">Entrar</button>
+                </form>
+                <div class="auth-toggle">
+                    Não tem conta? <a onclick="showCadastro()">Cadastre-se aqui</a>
+                </div>
+            </div>
+
+            <!-- Formulário de Cadastro -->
+            <div id="cadastro-form" style="display: none;">
+                <h2>Cadastro</h2>
+                <div id="cadastro-alert"></div>
+                <form onsubmit="handleCadastro(event)">
+                    <div class="form-group">
+                        <label>Nome Completo:</label>
+                        <input type="text" id="cad-nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="cad-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CPF:</label>
+                        <input type="text" id="cad-cpf" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone:</label>
+                        <input type="text" id="cad-telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data de Nascimento:</label>
+                        <input type="date" id="cad-data-nascimento" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha (mínimo 6 caracteres):</label>
+                        <input type="password" id="cad-password" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn-auth">Cadastrar</button>
+                </form>
+                <div class="auth-toggle">
+                    Já tem conta? <a onclick="showLogin()">Faça login aqui</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-container">
+        <section id="home">
+            <div class="centert">
+                <h3>Aqui na Woman's Health
+                    <br>realizamos todos os exames
+                    <br> que você precisa fazer para cuidar de si mesma.
+                </h3>
+                <a href="#Exames" class="btn">Saiba mais</a>
+            </div>
+        </section>
+    </div>
+
+    <section class="about" id="about">
+        <h2 class="title">Sobre <span>nós</span></h2>
+        <div class="row">
+            <div class="conteiner-img">
+                <img src="Imagens/2021_6_Saúde_em_Foco_Cardiologia_c67d6080c5e186624fbf5974eac00464.jpg"
+                    alt="Sobre nós">
+            </div>
+            <div class="content">
+                <h3>Quem somos</h3>
+                <p>A Woman's Health é uma plataforma dedicada ao cuidado integral da saúde da mulher. Aqui, você
+                    encontra um espaço acolhedor e seguro para agendar seus exames, tirar dúvidas sobre o seu corpo e
+                    receber orientações de profissionais especializados.</p>
+
+                <p>Nosso objetivo é garantir que toda mulher tenha acesso fácil e rápido a informações confiáveis e
+                    serviços de saúde de qualidade. Sabemos que cuidar da saúde vai muito além de consultas médicas — é
+                    sobre se sentir ouvida, respeitada e bem informada.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="exames" id="Exames">
+        <h2 class="title">Faça seus exames com cuidado, segurança e acolhimento</h2>
+        <div class="box-container">
+            <div class="box">
+                <img src="Imagens/696001-um-estetoscopio-em-forma-de-coracao-gratis-vetor-removebg-preview.png"
+                    alt="exame1">
+                <h3>Ginecologia Diagnóstica</h3>
+                <a href="#" class="btn" onclick="agendarExame('Ginecologia Diagnóstica')">Agendar</a>
+            </div>
+            <div class="box">
+                <img src="Imagens/Designer-removebg-preview.png" alt="exame2">
+                <h3>Ultrassonografia</h3>
+                <a href="#" class="btn" onclick="agendarExame('Ultrassonografia')">Agendar</a>
+            </div>
+            <div class="box">
+                <img src="Imagens/jpeg-removebg-preview.png" alt="exame3">
+                <h3>Ressonância Magnética</h3>
+                <a href="#" class="btn" onclick="agendarExame('Ressonância Magnética')">Agendar</a>
+            </div>
+            <div class="box">
+                <img src="Imagens/WhatsApp Image 2025-10-07 at 19.57.44.jpeg" alt="exame4">
+                <h3>Medicina Fetal</h3>
+                <a href="#" class="btn" onclick="agendarExame('Medicina Fetal')">Agendar</a>
+            </div>
+            <div class="box">
+                <img src="Imagens/WhatsApp Image 2025-10-07 at 19.59.04.jpeg" alt="exame5">
+                <h3>Imagenologia Mamária</h3>
+                <a href="#" class="btn" onclick="agendarExame('Imagenologia Mamária')">Agendar</a>
+            </div>
+            <div class="box">
+                <img src="Imagens/WhatsApp Image 2025-10-07 at 20.00.38.jpeg" alt="exame6">
+                <h3>Densitometria Óssea</h3>
+                <a href="#" class="btn" onclick="agendarExame('Densitometria Óssea')">Agendar</a>
+            </div>
+            <div class="box">
+                <img src="Imagens/PSA-1-1536x1024-2.jpg" alt="exame6">
+                <h3>Genética</h3>
+                <a href="#" class="btn" onclick="agendarExame('Genética')">Agendar</a>
+            </div>
+            <div class="box">
+                <img src="Imagens/Screenshot_1.png" alt="exame6">
+                <h3>Análise Clínica</h3>
+                <a href="#" class="btn" onclick="agendarExame('Análise Clínica')">Agendar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot com integração ao backend -->
+    <style>
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            font-family: Arial, sans-serif;
+        }
+
+        #openChat {
+            background-color: rebeccapurple;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            font-size: 16px;
+        }
+
+        .chat-window {
+            display: none;
+            flex-direction: column;
+            width: 320px;
+            height: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            margin-top: 10px;
+        }
+
+        .chat-header {
+            background: rebeccapurple;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .chat-body p {
+            margin: 8px 0;
+        }
+
+        .chat-body .bot {
+            color: #333;
+        }
+
+        .chat-body .user {
+            color: rebeccapurple;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        #chatInput {
+            border: none;
+            border-top: 1px solid #ddd;
+            padding: 10px;
+            font-size: 14px;
+            outline: none;
+            border-radius: 0 0 10px 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+
+    <div class="chatbot">
+        <button id="openChat">💬 Chat</button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">Ana - Assistente Virtual</div>
+            <div class="chat-body" id="chatBody"></div>
+            <input type="text" id="chatInput" placeholder="Digite aqui..." autocomplete="off" />
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api-integration.js"></script>
+    <script>
+        // ==========================================
+        // Gerenciamento de Autenticação na UI
+        // ==========================================
+
+        window.onload = function () {
+            checkAuthStatus();
+        };
+
+        function checkAuthStatus() {
+            if (isAuthenticated()) {
+                const user = getUser();
+                showUserGreeting(user.nome);
+            }
+        }
+
+        function showUserGreeting(nome) {
+            const userArea = document.getElementById('user-area');
+            userArea.innerHTML = `
+                <span class="user-greeting">Olá, ${nome}!</span>
+                <button class="btn-logout" onclick="handleLogout()">Sair</button>
+            `;
+        }
+
+        function showLogin() {
+            document.getElementById('auth-modal').classList.add('active');
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('cadastro-form').style.display = 'none';
+        }
+
+        function showCadastro() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('cadastro-form').style.display = 'block';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('active');
+            document.getElementById('login-alert').innerHTML = '';
+            document.getElementById('cadastro-alert').innerHTML = '';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const result = await fazerLogin(email, password);
+
+            if (result.success) {
+                showAlert('login-alert', 'Login realizado com sucesso!', 'success');
+                setTimeout(() => {
+                    closeAuthModal();
+                    showUserGreeting(result.data.nome);
+                    e.target.reset();
+                }, 1500);
+            } else {
+                showAlert('login-alert', result.error, 'error');
+            }
+        }
+
+        async function handleCadastro(e) {
+            e.preventDefault();
+
+            const dados = {
+                nome: document.getElementById('cad-nome').value,
+                email: document.getElementById('cad-email').value,
+                cpf: document.getElementById('cad-cpf').value.replace(/\D/g, ''),
+                telefone: document.getElementById('cad-telefone').value,
+                dataNascimento: document.getElementById('cad-data-nascimento').value + 'T00:00:00',
+                password: document.getElementById('cad-password').value
+            };
+
+            const result = await cadastrarCliente(dados);
+
+            if (result.success) {
+                showAlert('cadastro-alert', 'Cadastro realizado com sucesso!', 'success');
+                setTimeout(() => {
+                    closeAuthModal();
+                    showUserGreeting(result.data.nome);
+                    e.target.reset();
+                }, 1500);
+            } else {
+                showAlert('cadastro-alert', result.error, 'error');
+            }
+        }
+
+        function handleLogout() {
+            fazerLogout();
+            location.reload();
+        }
+
+        function showAlert(elementId, message, type) {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        }
+
+        function agendarExame(tipoExame) {
+            if (!isAuthenticated()) {
+                alert('Por favor, faça login para agendar exames.');
+                showLogin();
+                return;
+            }
+
+            // Abrir chatbot com tipo de exame pré-selecionado
+            userData.tipoExame = tipoExame;
+            document.getElementById('chatWindow').style.display = 'flex';
+            appendBot(`Ótimo! Vamos agendar seu exame de ${tipoExame}.`);
+            appendBot("Qual a data e hora desejada? (formato: DD/MM/AAAA HH:MM)");
+            stage = 7;
+        }
+
+        // ==========================================
+        // Chatbot com Backend
+        // ==========================================
+
+        const openChatBtn = document.getElementById("openChat");
+        const chatWindow = document.getElementById("chatWindow");
+        const chatBody = document.getElementById("chatBody");
+        const chatInput = document.getElementById("chatInput");
+
+        let stage = 0;
+        let userData = {};
+
+        function appendBot(msg) {
+            const p = document.createElement("p");
+            p.classList.add("bot");
+            p.innerText = msg;
+            chatBody.appendChild(p);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function appendUser(msg) {
+            const p = document.createElement("p");
+            p.classList.add("user");
+            p.innerText = msg;
+            chatBody.appendChild(p);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        openChatBtn.addEventListener("click", () => {
+            if (chatWindow.style.display === "flex") {
+                chatWindow.style.display = "none";
+            } else {
+                chatWindow.style.display = "flex";
+                chatWindow.style.flexDirection = "column";
+
+                if (stage === 0) {
+                    if (isAuthenticated()) {
+                        const user = getUser();
+                        appendBot(`Olá, ${user.nome}! Eu sou a Ana, sua assistente virtual.`);
+                        appendBot("Deseja agendar um exame? Digite 'sim' para continuar.");
+                        stage = 5;
+                    } else {
+                        appendBot("Olá! Eu sou a Ana, sua assistente virtual.");
+                        appendBot("Para agendar exames, você precisa fazer login.");
+                        appendBot("Por favor, feche este chat e clique em 'Login' no menu.");
+                        stage = 0;
+                    }
+                }
+                chatInput.focus();
+            }
+        });
+
+        chatInput.addEventListener("keypress", async function (e) {
+            if (e.key === "Enter" && chatInput.value.trim() !== "") {
+                const input = chatInput.value.trim();
+                appendUser(input);
+                chatInput.value = "";
+
+                // Stage 5: Confirmar agendamento
+                if (stage === 5) {
+                    if (input.toLowerCase() === 'sim') {
+                        appendBot("Quais exames você gostaria de agendar?");
+                        appendBot("Exemplos: Ultrassonografia, Ginecologia Diagnóstica, etc.");
+                        stage = 6;
+                    } else {
+                        appendBot("Tudo bem! Quando precisar, estou aqui. 😊");
+                        stage = 0;
+                    }
+                }
+
+                // Stage 6: Tipo de exame
+                else if (stage === 6) {
+                    userData.tipoExame = input;
+                    appendBot("Qual a data e hora desejada? (formato: DD/MM/AAAA HH:MM)");
+                    stage = 7;
+                }
+
+                // Stage 7: Data e hora
+                else if (stage === 7) {
+                    const regex = /^(\d{2})\/(\d{2})\/(\d{4})\s(\d{2}):(\d{2})$/;
+                    const match = input.match(regex);
+
+                    if (!match) {
+                        appendBot("Formato inválido. Use DD/MM/AAAA HH:MM (exemplo: 15/12/2025 14:30)");
+                    } else {
+                        const [, day, month, year, hour, minute] = match;
+                        userData.dataHora = `${year}-${month}-${day}T${hour}:${minute}:00`;
+                        appendBot("Alguma observação adicional? (ou digite 'não')");
+                        stage = 8;
+                    }
+                }
+
+                // Stage 8: Observações e criar agendamento
+                else if (stage === 8) {
+                    userData.observacoes = input.toLowerCase() === 'não' ? '' : input;
+                    appendBot("Confirmando agendamento... ⏳");
+
+                    const result = await criarAgendamento(userData);
+
+                    if (result.success) {
+                        appendBot("✅ Agendamento realizado com sucesso!");
+                        appendBot(`Tipo: ${result.data.tipoExame}`);
+                        appendBot(`Data: ${new Date(result.data.dataHora).toLocaleString('pt-BR')}`);
+                        appendBot("Deseja fazer outro agendamento? Digite 'sim' ou 'não'.");
+                        stage = 9;
+                    } else {
+                        appendBot("❌ " + result.error);
+                        if (result.error.includes('login')) {
+                            appendBot("Por favor, feche este chat e faça login novamente.");
+                            stage = 0;
+                        } else {
+                            stage = 5;
+                        }
+                    }
+
+                    userData = {};
+                }
+
+                // Stage 9: Novo agendamento?
+                else if (stage === 9) {
+                    if (input.toLowerCase() === 'sim') {
+                        stage = 5;
+                        appendBot("Ok! Vamos agendar outro exame.");
+                        appendBot("Qual tipo de exame você deseja?");
+                        stage = 6;
+                    } else {
+                        appendBot("Obrigada por usar nosso sistema! Até logo! 😊");
+                        stage = 0;
+                    }
+                }
+
+                else {
+                    if (isAuthenticated()) {
+                        appendBot("Digite 'sim' para agendar um exame.");
+                        stage = 5;
+                    } else {
+                        appendBot("Por favor, faça login primeiro para usar o chatbot.");
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
